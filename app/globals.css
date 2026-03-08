@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --torino: #8B1A1A;
+  --torino-light: #c0392b;
+  --torino-glow: rgba(139, 26, 26, 0.4);
+  --genoa-red: #CC0000;
+  --genoa-blue: #003087;
+  --genoa-glow: rgba(0, 48, 135, 0.4);
+  --bg-dark: #080810;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: #080810;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-hover { transition: all 0.2s ease; }
+.glass-hover:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
+  transform: translateY(-1px);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-torino { box-shadow: 0 0 20px rgba(139,26,26,0.4), 0 0 40px rgba(139,26,26,0.15); }
+.glow-genoa  { box-shadow: 0 0 20px rgba(0,48,135,0.4),  0 0 40px rgba(0,48,135,0.15);  }
+
+.gradient-text-torino {
+  background: linear-gradient(135deg, #e74c3c, #c0392b, #8B1A1A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-genoa {
+  background: linear-gradient(135deg, #4a90d9, #CC0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.badge-pending  { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-approved { background: rgba(16,185,129,0.15);  color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-rejected { background: rgba(239,68,68,0.15);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+.input-dark {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #f1f5f9;
+  transition: all 0.2s;
+  outline: none;
+}
+.input-dark:focus {
+  border-color: rgba(139,26,26,0.6);
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 0 0 3px rgba(139,26,26,0.15);
+}
+.input-dark::placeholder { color: #475569; }
+
+.ticket-card { position: relative; overflow: hidden; }
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+  transition: left 0.6s;
+}
+.ticket-card:hover::before { left: 150%; }
+
+@keyframes pulse-slow { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-float { animation: float 4s ease-in-out infinite; }
